@@ -84,5 +84,5 @@ These repositories preserve earlier learning and public engineering history.
 </details>
 
 <p align="center">
-  <sub>Vlad Voropaev · Computer Vision Engineer · UAE</sub>
+  <sub>Vlad Voropaev · Computer Vision Engineer</sub>
 </p>
