@@ -3,7 +3,7 @@
     "title": "Vlad Voropaev",
     "role": "Computer Vision Engineer",
     "subtitle": "Computer Vision Engineer",
-    "lead": "I build multi-camera video analytics systems from dataset design and held-out evaluation through RTSP integration, tracking, pose logic, field iteration, and event evidence.",
+    "lead": "I build multi-camera systems for industrial safety and contribute to Roboflow Trackers and RF-DETR",
     "eyebrow": "terminal://developer-profile",
     "profileUrl": "https://github.com/voropaevv",
     "pagesUrl": "https://voropaevv.github.io/voropaevv/",
@@ -20,10 +20,11 @@
     "OCR"
   ],
   "links": [
-    {"label": "View GitHub", "url": "https://github.com/voropaevv"},
-    {"label": "Open LinkedIn", "url": "https://www.linkedin.com/in/thevladvoropaev/"},
-    {"label": "Email", "url": "mailto:thevladvoropaev@gmail.com"},
-    {"label": "Read IEEE paper", "url": "https://ieeexplore.ieee.org/document/10467698"}
+    {"label": "Resume (PDF)", "url": "Vlad_Voropaev_Computer_Vision_Engineer_Resume.pdf"},
+    {"label": "GitHub", "url": "https://github.com/voropaevv"},
+    {"label": "LinkedIn", "url": "https://www.linkedin.com/in/thevladvoropaev/"},
+    {"label": "IEEE Xplore", "url": "https://ieeexplore.ieee.org/document/10467698"},
+    {"label": "Email", "url": "mailto:thevladvoropaev@gmail.com"}
   ],
   "readme": {
     "mode": "compact",
@@ -81,8 +82,9 @@
     "SAFETY"
   ],
   "commandModes": {
-    "help": "commands: about · projects · research · stack · contact · matrix · clear",
-    "about": "Computer Vision Engineer · industrial video analytics · UAE",
+    "help": "commands: about · impact · projects · research · stack · contact · matrix · clear",
+    "about": "Computer Vision Engineer · industrial video analytics",
+    "impact": "impact: Trackers 2.7.2 · RF-DETR 1.14.2 · Jelluvi · NeuroQuest",
     "projects": "industrial CV: crane safety · PPE analytics · multi-camera pilots",
     "research": "NeuroQuest · first-author IEEE ACDSA 2024 · Xplore 10467698",
     "stack": "Python · PyTorch · OpenCV · Ultralytics YOLO · ByteTrack · FastAPI · Docker",
@@ -113,13 +115,13 @@
         "metrics": [
           "1163 images",
           "7499 labeled objects",
-          "0.920 mAP@0.50",
-          "0.707 mAP@0.50:0.95"
+          "0.920 held-out detector mAP@0.50",
+          "0.707 held-out detector mAP@0.50:0.95"
         ]
       },
       {
         "name": "Industrial safety video analytics",
-        "status": "historical Cyclop systems and pilots",
+        "status": "industrial systems and pilots",
         "description": "Modular RTSP analytics for PPE, danger zones, tracking and counting, equipment use and worker activity, including multi-camera and low-resolution CCTV work.",
         "metrics": [
           "0.906 offline PPE mAP@0.50",
@@ -129,9 +131,36 @@
         ]
       }
     ],
+    "image_preprocessing": {
+      "company": "Shtrih-M",
+      "description": "Built an adaptive Bayer-to-RGB preprocessing pipeline for self-service scales and compared it on the same images with fixed recognizer weights"
+    },
+    "open_source_contributions": [
+      {
+        "name": "Roboflow Trackers",
+        "role": "contributor",
+        "release": "https://github.com/roboflow/trackers/releases/tag/2.7.2",
+        "description": "Fixed numerical errors in OC-SORT and box overlap calculations and added input validation for tracking metrics",
+        "pull_requests": [
+          "https://github.com/roboflow/trackers/pull/695",
+          "https://github.com/roboflow/trackers/pull/696",
+          "https://github.com/roboflow/trackers/pull/699",
+          "https://github.com/roboflow/trackers/pull/700",
+          "https://github.com/roboflow/trackers/pull/704"
+        ]
+      },
+      {
+        "name": "RF-DETR",
+        "role": "contributor",
+        "release": "https://github.com/roboflow/rf-detr/releases/tag/1.14.2",
+        "description": "Aligned the IoU threshold for boxes and masks with and without crowd annotations",
+        "pull_requests": ["https://github.com/roboflow/rf-detr/pull/1970"]
+      }
+    ],
     "open_source": [
       {
         "name": "Jelluvi",
+        "role": "creator",
         "repository": "local-ai-chat-exporter",
         "status": "open-source active development",
         "description": "A local-first browser extension for exporting AI conversations to nine portable formats without telemetry, accounts, or remote rendering.",
@@ -172,6 +201,7 @@
       "Industrial video analytics",
       "Object detection",
       "Object tracking",
+      "Object detection and tracking metrics",
       "Multi-camera computer vision",
       "Pose estimation",
       "PPE and zone analytics",

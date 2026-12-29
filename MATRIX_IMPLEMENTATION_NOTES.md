@@ -27,9 +27,9 @@ The live page extends the original single-card composition into a responsive por
 1. Vlad Voropaev
 2. Computer Vision Engineer
 3. Industrial video analytics, multi-camera systems, detection, tracking, pose, PPE, zones, and OCR
-4. Real operating work and measured outcomes
-5. NeuroQuest as first-author IEEE research
-6. Jelluvi as secondary open-source product engineering
+4. Selected Impact links to crane safety, Trackers and RF-DETR
+5. Impact Ledger separates upstream contributions from the Jelluvi product and first-author NeuroQuest research
+6. Industrial case studies, research pipeline and engineering stack
 7. Word Solver CV and older repositories as educational or historical archive material
 
 Current product status is stated precisely. Jelluvi is open source and in active development.
@@ -64,6 +64,7 @@ The GitHub Pages terminal supports:
 ```text
 help
 about
+impact
 projects
 research
 stack
@@ -72,7 +73,7 @@ matrix
 clear
 ```
 
-The command form is keyboard-accessible and reports results through an `aria-live` region. Section commands scroll to the corresponding portfolio content. The Matrix command temporarily increases the rain density.
+The command form is keyboard-accessible and reports results through an `aria-live` region. Section commands scroll to the corresponding portfolio content. `impact` (also `i` or `oss`) opens the ledger. The Matrix command temporarily increases the rain density.
 
 ## Performance and accessibility
 

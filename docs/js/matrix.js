@@ -5,15 +5,16 @@
     identity: {
       title: "Vlad Voropaev",
       role: "Computer Vision Engineer",
-      lead: "I build multi-camera video analytics systems from dataset design and held-out evaluation through RTSP integration, tracking, pose logic, field iteration, and event evidence.",
+      lead: "I build multi-camera systems for industrial safety and contribute to Roboflow Trackers and RF-DETR",
       eyebrow: "terminal://developer-profile",
     },
     tags: ["Object detection", "Object tracking", "Pose estimation", "PPE & zone analytics", "OCR"],
     links: [
-      { label: "View GitHub", url: "https://github.com/voropaevv" },
-      { label: "Open LinkedIn", url: "https://www.linkedin.com/in/thevladvoropaev/" },
+      { label: "Resume (PDF)", url: "Vlad_Voropaev_Computer_Vision_Engineer_Resume.pdf" },
+      { label: "GitHub", url: "https://github.com/voropaevv" },
+      { label: "LinkedIn", url: "https://www.linkedin.com/in/thevladvoropaev/" },
+      { label: "IEEE Xplore", url: "https://ieeexplore.ieee.org/document/10467698" },
       { label: "Email", url: "mailto:thevladvoropaev@gmail.com" },
-      { label: "Read IEEE paper", url: "https://ieeexplore.ieee.org/document/10467698" },
     ],
     readme: {
       mode: "compact",
@@ -52,8 +53,9 @@
       "RESEARCH", "EVIDENCE", "PROTOTYPE", "FIELD ITERATION", "SAFETY",
     ],
     commandModes: {
-      help: "commands: about · projects · research · stack · contact · matrix · clear",
-      about: "Computer Vision Engineer · industrial video analytics · UAE",
+      help: "commands: about · impact · projects · research · stack · contact · matrix · clear",
+      about: "Computer Vision Engineer · industrial video analytics",
+      impact: "impact: Trackers 2.7.2 · RF-DETR 1.14.2 · Jelluvi · NeuroQuest",
       projects: "industrial CV: crane safety · PPE analytics · multi-camera pilots",
       research: "NeuroQuest · first-author IEEE ACDSA 2024 · Xplore 10467698",
       stack: "Python · PyTorch · OpenCV · Ultralytics YOLO · ByteTrack · FastAPI · Docker",
@@ -229,6 +231,16 @@
     if (reducedMotion) {
       commandEl.textContent = prompts[0];
       return { showMessage };
+    }
+
+    // Let the browser account for word wrapping, font changes and resizing.
+    const terminal = commandEl.closest(".terminal");
+    for (const prompt of prompts) {
+      const measure = document.createElement("span");
+      measure.className = "terminal-command-line terminal-measure";
+      measure.setAttribute("aria-hidden", "true");
+      measure.textContent = prompt + "▌";
+      terminal.appendChild(measure);
     }
 
     let promptIndex = 0;
@@ -597,6 +609,8 @@
     const commandAliases = {
       "?": "help",
       h: "help",
+      i: "impact",
+      oss: "impact",
       p: "projects",
       project: "projects",
       r: "research",
@@ -607,12 +621,13 @@
     };
     const sectionTargets = {
       about: "top",
+      impact: "impact",
       projects: "work",
       research: "research",
       stack: "stack",
       contact: "contact",
     };
-    const handledKeys = new Set(["h", "?", "p", "r", "s", "c", "m"]);
+    const handledKeys = new Set(["h", "?", "i", "p", "r", "s", "c", "m"]);
 
     function setOutput(message) {
       if (output) output.textContent = message;

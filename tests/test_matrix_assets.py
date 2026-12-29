@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import json
 import os
+import re
 import unittest
 from pathlib import Path
 from xml.etree import ElementTree
@@ -28,6 +29,43 @@ class MatrixAssetFontTests(unittest.TestCase):
 
 
 class MatrixProfileContractTests(unittest.TestCase):
+    def test_ledger_matches_readme_and_public_profile(self) -> None:
+        readme = (ROOT / "README.md").read_text(encoding="utf-8")
+        index = (ROOT / "docs/index.html").read_text(encoding="utf-8")
+        profile = json.loads((ROOT / "docs/public-profile.json").read_text(encoding="utf-8"))
+        config = json.loads((ROOT / "matrix.config.json").read_text(encoding="utf-8"))
+        self.assertEqual(profile, config["publicProfile"])
+        self.assertIn("Selected Impact", index)
+        self.assertIn("Impact Ledger", index)
+        self.assertIn("Shtrih-M", index)
+        self.assertIn("impact", config["commandModes"])
+        self.assertIn("impact", config["commandModes"]["help"])
+        self.assertEqual(profile["open_source"][0]["role"], "creator")
+        ledger = index.split('id="impact"', 1)[1].split("</section>", 1)[0]
+        expected = set(re.findall(r'https://github\.com/roboflow/[^)\s]+', readme))
+        self.assertTrue(expected)
+        self.assertEqual(set(re.findall(r'href="(https://github\.com/roboflow/[^"]+)"', ledger)), expected)
+        upstream = profile["open_source_contributions"]
+        self.assertEqual({item["name"] for item in upstream}, {"Roboflow Trackers", "RF-DETR"})
+        for item in upstream:
+            self.assertEqual(item["role"], "contributor")
+            project_url = item["release"].split("/releases/")[0]
+            for pr in item["pull_requests"]:
+                self.assertTrue(pr.startswith(project_url + "/pull/"))
+                self.assertIn(f'href="{pr}">', ledger)
+        self.assertEqual(
+            {url for item in upstream for url in [item["release"], *item["pull_requests"]]},
+            expected,
+        )
+
+    def test_portfolio_anchors_resolve_without_javascript(self) -> None:
+        index = (ROOT / "docs/index.html").read_text(encoding="utf-8")
+        ids = re.findall(r'\bid="([^"]+)"', index)
+        self.assertEqual(len(ids), len(set(ids)))
+        targets = set(re.findall(r'href="#([^"]+)"', index))
+        self.assertTrue({"impact", "crane", "trackers", "rf-detr"}.issubset(targets))
+        self.assertFalse(targets.difference(ids))
+
     def test_readme_leads_with_industrial_computer_vision(self) -> None:
         readme = (ROOT / "README.md").read_text(encoding="utf-8")
         required = {

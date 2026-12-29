@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#000000" />
   <meta
     name="description"
-    content="Computer Vision Engineer portfolio of Vlad Voropaev: industrial video analytics, object detection, tracking, pose, PPE and zone analytics, OCR, and applied AI systems."
+    content="Vlad Voropaev, Computer Vision Engineer. Industrial video analytics, six-camera crane safety, contributions to Roboflow Trackers and RF-DETR, and IEEE research"
   />
   <meta name="author" content="Vlad Voropaev" />
   <meta name="robots" content="index, follow, max-image-preview:large" />
@@ -14,7 +14,7 @@
   <meta property="og:title" content="Vlad Voropaev — Computer Vision Engineer" />
   <meta
     property="og:description"
-    content="Industrial video analytics, multi-camera systems, detection, tracking, pose, PPE and zone analytics, OCR, and measured engineering outcomes."
+    content="Vlad Voropaev, Computer Vision Engineer. Industrial video analytics, six-camera crane safety, contributions to Roboflow Trackers and RF-DETR, and IEEE research"
   />
   <meta property="og:url" content="https://voropaevv.github.io/voropaevv/" />
   <meta
@@ -26,7 +26,7 @@
   <meta name="twitter:title" content="Vlad Voropaev — Computer Vision Engineer" />
   <meta
     name="twitter:description"
-    content="Industrial video analytics, multi-camera systems, detection, tracking, pose, PPE and zone analytics, OCR, and measured engineering outcomes."
+    content="Vlad Voropaev, Computer Vision Engineer. Industrial video analytics, six-camera crane safety, contributions to Roboflow Trackers and RF-DETR, and IEEE research"
   />
   <meta
     name="twitter:image"
@@ -54,6 +54,7 @@
         "Industrial video analytics",
         "Object detection",
         "Object tracking",
+        "Object detection and tracking metrics",
         "Multi-camera computer vision",
         "Pose estimation",
         "PPE and zone analytics",
@@ -91,7 +92,8 @@
         <span aria-hidden="true">VV://</span>DEV
       </a>
       <nav class="site-nav" aria-label="Portfolio sections">
-        <a href="#work">Experience</a>
+        <a href="#impact">Impact</a>
+        <a href="#work">Work</a>
         <a href="#research">Research</a>
         <a href="#stack">Stack</a>
         <a href="#contact">Contact</a>
@@ -105,37 +107,32 @@
           <h1 id="hero-title" data-config="title">Vlad Voropaev</h1>
           <p class="role" data-config="role">Computer Vision Engineer</p>
           <p class="lead" data-config="lead">
-            I build multi-camera video analytics systems from dataset design and held-out evaluation through RTSP integration, tracking, pose logic, field iteration, and event evidence.
+            I build multi-camera systems for industrial safety and contribute to Roboflow Trackers and RF-DETR
           </p>
 
           <div class="hero-links" aria-label="Primary profile links" id="links">
-            <a href="https://github.com/voropaevv">View GitHub</a>
-            <a href="https://www.linkedin.com/in/thevladvoropaev/">Open LinkedIn</a>
+            <a href="Vlad_Voropaev_Computer_Vision_Engineer_Resume.pdf">Resume (PDF)</a>
+            <a href="https://github.com/voropaevv">GitHub</a>
+            <a href="https://www.linkedin.com/in/thevladvoropaev/">LinkedIn</a>
+            <a href="https://ieeexplore.ieee.org/document/10467698">IEEE Xplore</a>
             <a href="mailto:thevladvoropaev@gmail.com">Email</a>
-            <a href="https://doi.org/10.1109/ACDSA59508.2024.10467698">Read IEEE paper</a>
           </div>
         </div>
 
-        <aside class="system-card" aria-label="Developer profile status">
-          <p class="system-label">SYSTEM STATUS</p>
-          <dl>
-            <div>
-              <dt>PRIMARY</dt>
-              <dd>Computer Vision</dd>
-            </div>
-            <div>
-              <dt>DOMAIN</dt>
-              <dd>Industrial Video</dd>
-            </div>
-            <div>
-              <dt>SYSTEMS</dt>
-              <dd>RTSP + Multi-camera</dd>
-            </div>
-            <div>
-              <dt>BASE</dt>
-              <dd>UAE</dd>
-            </div>
-          </dl>
+        <aside class="impact-summary" aria-labelledby="selected-title">
+          <h2 class="eyebrow" id="selected-title">Selected Impact</h2>
+          <a class="impact-item" href="#crane">
+            <strong>0.920 mAP@0.50</strong>
+            <span>Held-out detector score for a six-camera crane safety system</span>
+          </a>
+          <a class="impact-item" href="#trackers">
+            <strong>5 merged PRs</strong>
+            <span>Tracking and evaluation fixes in Roboflow Trackers 2.7.2</span>
+          </a>
+          <a class="impact-item" href="#rf-detr">
+            <strong>RF-DETR 1.14.2</strong>
+            <span>Consistent IoU matching with and without crowd annotations</span>
+          </a>
         </aside>
 
         <div class="terminal-shell" aria-label="Interactive developer terminal">
@@ -162,7 +159,7 @@
 
           <div class="terminal-meta">
             <span id="status-line">mode: developer-profile · build: industrial video analytics</span>
-            <span class="command-hint">help · projects · research · stack · contact · matrix · clear</span>
+            <span class="command-hint">help · impact · projects · research · stack · contact · matrix · clear</span>
           </div>
           <p class="terminal-output" id="terminal-output" aria-live="polite">
             ready: explore the portfolio or run a command
@@ -178,41 +175,82 @@
         </div>
       </section>
 
-      <section class="evidence-strip panel" aria-label="Selected evidence">
-        <div>
-          <strong>6</strong>
-          <span>camera views in a crane operator safety system</span>
+      <section class="section-block" id="impact" aria-labelledby="impact-title">
+        <div class="section-heading">
+          <p class="eyebrow">01://CONTRIBUTIONS</p>
+          <h2 id="impact-title">Impact Ledger</h2>
         </div>
-        <div>
-          <strong>17,696</strong>
-          <span>CCTV frames reviewed for a multi-camera pilot</span>
-        </div>
-        <div>
-          <strong>0.920</strong>
-          <span>held-out mAP@0.50 for the crane safety detector</span>
+        <div class="ledger panel">
+          <article id="trackers">
+            <header>
+              <span>OSS contributor</span>
+              <h3>Roboflow Trackers</h3>
+              <a href="https://github.com/roboflow/trackers/releases/tag/2.7.2">Release 2.7.2</a>
+            </header>
+            <div>
+              <p>A tracker could stop early and still get a perfect score. I added checks for missing frames and incorrectly shaped similarity matrices</p>
+              <ul class="pr-list">
+                <li><span>Tracking metric validation</span><a href="https://github.com/roboflow/trackers/pull/699">#699</a></li>
+                <li><span>OC-SORT box area and motion direction</span><a href="https://github.com/roboflow/trackers/pull/695">#695</a><a href="https://github.com/roboflow/trackers/pull/704">#704</a></li>
+                <li><span>Overflow in box overlap calculations</span><a href="https://github.com/roboflow/trackers/pull/696">#696</a><a href="https://github.com/roboflow/trackers/pull/700">#700</a></li>
+              </ul>
+              <p class="credits">The release notes list my fixes first under "Contributors". I authored 5 of the 16 PRs in "What's Changed" excluding Borda and bots</p>
+            </div>
+          </article>
+          <article id="rf-detr">
+            <header>
+              <span>OSS contributor</span>
+              <h3>RF-DETR</h3>
+              <a href="https://github.com/roboflow/rf-detr/releases/tag/1.14.2">Release 1.14.2</a>
+            </header>
+            <div>
+              <p>A distant crowd annotation could change whether a detection counted as a match. I aligned the float32 IoU threshold for boxes and masks and excluded undefined overlaps</p>
+              <a href="https://github.com/roboflow/rf-detr/pull/1970">Matching fix #1970</a>
+            </div>
+          </article>
+          <article id="jelluvi">
+            <header>
+              <span>Creator</span>
+              <h3>Jelluvi</h3>
+            </header>
+            <div>
+              <p>I built a browser extension that exports AI conversations to nine formats. It renders files locally without uploading chats to a server</p>
+              <a href="https://github.com/voropaevv/local-ai-chat-exporter">View source on GitHub</a>
+            </div>
+          </article>
+          <article>
+            <header>
+              <span>First author</span>
+              <h3>NeuroQuest</h3>
+            </header>
+            <div>
+              <p>I built a pipeline that turns camera footage into a comic and presented the paper at IEEE ACDSA 2024</p>
+              <a href="https://doi.org/10.1109/ACDSA59508.2024.10467698">Read the paper</a>
+              <a href="#research">Explore the pipeline</a>
+            </div>
+          </article>
         </div>
       </section>
 
       <section class="section-block" id="work" aria-labelledby="work-title">
         <div class="section-heading">
-          <p class="eyebrow">01://INDUSTRIAL-CV</p>
-          <h2 id="work-title">Computer Vision systems built for real operating constraints</h2>
-          <p>Selected industrial Computer Vision systems developed for safety, monitoring, and multi-camera video analytics</p>
+          <p class="eyebrow">02://Industrial Video Analytics</p>
+          <h2 id="work-title">Industrial Computer Vision</h2>
         </div>
 
         <div class="project-grid">
-          <article class="project-card panel project-card--primary">
+          <article class="project-card panel project-card--primary" id="crane">
             <div class="card-kicker">
               <span>PAID CUSTOMIZATION</span>
               <span>TYPE://SAFETY-VISION</span>
             </div>
             <h3>Crane Operator Safety</h3>
             <p class="project-summary">
-              A six-camera system developed end to end, from dataset design and held-out evaluation to tracking, pose logic, field debugging, and saved event evidence
+              I built a six-camera system that tracks operators and checks wrist position against the crane pendant. The work became a paid client customization
             </p>
             <ul class="fact-list">
               <li>1,163 images and 7,499 labeled objects; YOLOv8m detector</li>
-              <li>0.932 precision, 0.878 recall, 0.920 mAP@0.50, and 0.707 mAP@0.50:0.95</li>
+              <li>Held-out detector results: 0.932 precision, 0.878 recall, 0.920 mAP@0.50 and 0.707 mAP@0.50:0.95</li>
               <li>Active-view selection, ByteTrack identities, wrist-to-pendant pose association, helmet checks, and temporal voting</li>
               <li>A white-helmet field failure drove targeted fine-tuning and revised weights</li>
             </ul>
@@ -230,12 +268,12 @@
             </div>
             <h3>RTSP Safety Analytics</h3>
             <p class="project-summary">
-              Modular video analytics for PPE, danger zones, tracking and counting, equipment use, worker activity, and overlapping camera views
+              I co-developed modular video analytics for PPE, danger zones, tracking and counting, equipment use and worker activity
             </p>
             <ul class="fact-list">
               <li>Offline PPE validation: 0.906 mAP@0.50 and 0.772 mAP@0.50:0.95 on 579 images / 1,748 objects</li>
               <li>17,696 CCTV frames reviewed from eight feeds; 1,156 relevant frames curated</li>
-              <li>View-specific zones reduced long-range and duplicate detections across overlapping views</li>
+              <li>Designed camera-specific zones to limit long-range and duplicate detections across overlapping views</li>
               <li>Low-resolution worker activity used tracking, pose, fixed zones, temporal stabilization, reason labels, and event evidence</li>
             </ul>
             <p class="tech-line">RTSP · OpenCV · detection · tracking · PPE · polygon zones · FastAPI · Docker · PostgreSQL</p>
@@ -245,11 +283,15 @@
             </div>
           </article>
         </div>
+        <article class="preprocessing panel">
+          <h3>Image preprocessing at Shtrih-M</h3>
+          <p>I built an adaptive Bayer-to-RGB pipeline for self-service scales in Python and OpenCV. I compared it with the existing pipeline on the same images, keeping the recognizer weights fixed to isolate the effect of preprocessing</p>
+        </article>
       </section>
 
       <section class="section-block" id="research" aria-labelledby="research-title">
         <div class="section-heading">
-          <p class="eyebrow">02://RESEARCH</p>
+          <p class="eyebrow">03://RESEARCH</p>
           <h2 id="research-title">NeuroQuest: video understanding to generated comic</h2>
           <p>An implemented research system with a traceable path from live video to perception, narrative, generated imagery, and PDF output</p>
         </div>
@@ -276,7 +318,7 @@
 
       <section class="section-block" id="stack" aria-labelledby="stack-title">
         <div class="section-heading">
-          <p class="eyebrow">03://ENGINEERING-LENS</p>
+          <p class="eyebrow">04://ENGINEERING-LENS</p>
           <h2 id="stack-title">From camera stream to evaluated system</h2>
           <p>The strongest work spans the model, the runtime logic around it, and the evidence needed to improve it in the field</p>
         </div>
@@ -311,6 +353,8 @@
           <span>Ultralytics YOLO</span>
           <span>ByteTrack</span>
           <span>Deep SORT</span>
+          <span>TensorFlow</span>
+          <span>NumPy</span>
           <span>RTSP</span>
           <span>FastAPI</span>
           <span>Docker</span>
@@ -320,15 +364,10 @@
 
       <section class="section-block" aria-labelledby="archive-title">
         <div class="section-heading">
-          <p class="eyebrow">04://PUBLIC-CODE</p>
-          <h2 id="archive-title">Open-source engineering and earlier work</h2>
-          <p>Open-source product engineering followed by selected earlier repositories</p>
+          <p class="eyebrow">05://ARCHIVE</p>
+          <h2 id="archive-title">Earlier projects and technical writing</h2>
         </div>
         <div class="archive-list panel">
-          <a href="https://github.com/voropaevv/local-ai-chat-exporter">
-            <span>Jelluvi · local AI chat exporter</span>
-            <span>active open-source product</span>
-          </a>
           <a href="https://github.com/voropaevv/words_solver_cv">
             <span>Word Solver CV</span>
             <span>personal educational CV artifact</span>
@@ -354,7 +393,7 @@
 
       <section class="contact panel" id="contact" aria-labelledby="contact-title">
         <div>
-          <p class="eyebrow">05://CONNECT</p>
+          <p class="eyebrow">06://CONNECT</p>
           <h2 id="contact-title">Building an industrial vision system?</h2>
           <p>For Computer Vision roles, system collaboration, or a deeper evidence walkthrough, email me or start with LinkedIn</p>
         </div>
@@ -368,7 +407,7 @@
     </main>
 
     <footer class="site-footer">
-      <p>Vlad Voropaev · Computer Vision Engineer · UAE</p>
+      <p>Vlad Voropaev · Computer Vision Engineer</p>
       <p>Interactive Matrix developer profile</p>
     </footer>
   </div>
