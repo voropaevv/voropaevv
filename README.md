@@ -21,11 +21,11 @@ The cursor-reactive Matrix implementation runs on GitHub Pages from /docs.
 </p>
 
 <p align="center">
-  <a href="https://www.linkedin.com/in/thevladvoropaev/">LinkedIn</a> ·
+  <a href="https://www.linkedin.com/in/thevladvoropaev/"><code>LinkedIn</code></a>
+  <a href="https://ieeexplore.ieee.org/document/10467698"><code>IEEE Xplore</code></a>
+  <a href="https://voropaevv.github.io/voropaevv/"><code>Portfolio</code></a><br />
   <a href="mailto:thevladvoropaev@gmail.com">Email</a> ·
-  <a href="https://voropaevv.github.io/voropaevv/Vlad_Voropaev_Computer_Vision_Engineer_Resume.pdf">Resume</a> ·
-  <a href="https://ieeexplore.ieee.org/document/10467698">IEEE Xplore</a> ·
-  <a href="https://voropaevv.github.io/voropaevv/">Interactive Matrix profile</a>
+  <a href="https://voropaevv.github.io/voropaevv/Vlad_Voropaev_Computer_Vision_Engineer_Resume.pdf">Resume (PDF)</a>
 </p>
 
 <p align="center">
@@ -33,6 +33,23 @@ The cursor-reactive Matrix implementation runs on GitHub Pages from /docs.
     <img src="assets/open-live-version.svg" alt="Open interactive Matrix Computer Vision profile" />
   </a>
 </p>
+
+## Selected Impact
+
+- **[Crane operator safety](https://voropaevv.github.io/voropaevv/#work)** — I built a six-camera system that became a paid client customization. Its detector reached **0.920&nbsp;mAP&#64;0.50** on a held-out test set
+- **[Roboflow Trackers 2.7.2](https://github.com/roboflow/trackers/releases/tag/2.7.2)** — My **5 merged PRs** fixed numerical errors in OC-SORT and IoU calculations, plus a bug that could give a tracker a perfect score even when it stopped early
+- **[RF-DETR 1.14.2](https://github.com/roboflow/rf-detr/releases/tag/1.14.2)** — I fixed a matching bug. A detection exactly at the IoU threshold now counts as a match with or without an unrelated crowd annotation
+
+## Impact Ledger
+
+| Project & role | Contribution & evidence |
+| :--- | :--- |
+| **Jelluvi**<br>Creator | Built a [browser extension](https://github.com/voropaevv/local-ai-chat-exporter) that exports AI chats to nine formats without uploading them to a server |
+| **NeuroQuest**<br>First author | Built the video-to-comic pipeline and presented the [IEEE paper](https://doi.org/10.1109/ACDSA59508.2024.10467698) at ACDSA 2024 |
+| **Trackers**<br>OSS contributor | Fixed box area overflow and motion direction errors in OC-SORT ([#695](https://github.com/roboflow/trackers/pull/695), [#704](https://github.com/roboflow/trackers/pull/704)), widened coordinates before overlap calculations ([#696](https://github.com/roboflow/trackers/pull/696), [#700](https://github.com/roboflow/trackers/pull/700)) and rejected misaligned frames before scoring ([#699](https://github.com/roboflow/trackers/pull/699)) |
+| **RF-DETR**<br>OSS contributor | Applied the same float32 threshold to boxes and masks with or without crowd annotations. Excluded undefined IoU from matches ([#1970](https://github.com/roboflow/rf-detr/pull/1970)) |
+
+The [Trackers 2.7.2 release notes](https://github.com/roboflow/trackers/releases/tag/2.7.2) list my fixes first under "Contributors". Of the 16 PRs in "What's Changed" by authors other than Borda and bots, 5 were mine
 
 ## Industrial Computer Vision
 
@@ -50,7 +67,7 @@ Reviewed **17,696 CCTV frames from eight camera feeds** and curated **1,156 rele
 
 **Image preprocessing at Shtrih-M**
 
-Developed and visually evaluated a Python/OpenCV workflow across **1,147 raw GRBG Bayer images** captured under varied lighting, glare, backgrounds, and packaging conditions. Documented seven processing functions, before/after comparisons, RGB histograms, adaptive decision logic, and implementation details in a **64-page technical report**.
+Built an adaptive Bayer-to-RGB preprocessing pipeline in Python and OpenCV for self-service scales. Compared it with the existing pipeline on the same images, keeping the recognizer weights fixed to isolate the effect of preprocessing
 
 ## Research to System
 
